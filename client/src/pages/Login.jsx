@@ -11,27 +11,34 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   // Login Function
   const handleLogin = () => {
-    if (!username.trim()) {
-      setError("Username is required");
-      return;
-    }
 
-    if (!password.trim()) {
-      setError("Password is required");
-      return;
-    }
+  if (!username.trim()) {
+    setError("Username is required");
+    return;
+  }
 
-    // Clear previous error
-    setError("");
+  if (!password.trim()) {
+    setError("Password is required");
+    return;
+  }
 
-    console.log("Username:", username);
-    console.log("Password:", password);
+  setError("");
+  setLoading(true);
 
-    alert("Login Successful! (Backend not connected yet)");
-  };
+  console.log("Username:", username);
+  console.log("Password:", password);
+
+
+  setTimeout(() => {
+    setLoading(false);
+    alert("Login Successful!");
+  }, 2000);
+
+};
 
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
@@ -75,7 +82,7 @@ function Login() {
           />
 
           <Button onClick={handleLogin}>
-            Sign In
+            {loading ? "Authenticating..." : "Sign In"}
           </Button>
         </div>
 
