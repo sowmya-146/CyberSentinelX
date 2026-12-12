@@ -1,2 +1,2 @@
 # CyberSentinelX
-AI-Driven Security Operations, Risk &amp; Compliance Management Platform
+Security Operations, Risk &amp; Compliance Management Platform
