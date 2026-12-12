@@ -1,49 +1,76 @@
-import { Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
+
 
 function Input({
   type,
   placeholder,
   value,
   onChange,
-  icon,
-  showPassword,
-  setShowPassword,
 }) {
-  const isPassword = type === "password";
+
+
+  const [showPassword, setShowPassword] = useState(false);
+
+
+  const inputType =
+    type === "password" && showPassword
+      ? "text"
+      : type;
+
+
 
   return (
+
     <div className="relative">
 
-      {/* Left Icon */}
-      <div className="absolute left-3 top-3 text-slate-400">
-        {icon}
-      </div>
 
       <input
-        type={isPassword && showPassword ? "text" : type}
+
+        type={inputType}
+
         placeholder={placeholder}
+
         value={value}
+
         onChange={onChange}
-        className="w-full p-3 pl-10 pr-12 rounded-lg bg-slate-800 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+
+        className="w-full p-3 pr-16 rounded-lg bg-slate-800 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+
       />
 
-      {/* Password Eye Icon */}
-      {isPassword && (
-        <button
-          type="button"
-          onClick={() => setShowPassword(!showPassword)}
-          className="absolute right-3 top-3 text-slate-400 hover:text-cyan-400"
-        >
-          {showPassword ? (
-            <EyeOff size={20} />
-          ) : (
-            <Eye size={20} />
-          )}
-        </button>
-      )}
+
+
+      {
+        type === "password" && (
+
+          <button
+
+            type="button"
+
+            onClick={() =>
+              setShowPassword(!showPassword)
+            }
+
+            className="absolute right-3 top-3 text-sm text-cyan-400"
+
+          >
+
+            {
+              showPassword
+                ? "Hide"
+                : "Show"
+            }
+
+          </button>
+
+        )
+      }
+
 
     </div>
+
   );
 }
+
 
 export default Input;

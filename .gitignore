@@ -1,0 +1,9 @@
+
+server/venv/
+server/.env
+.env
+client/node_modules/
+client/dist/
+*.dump
+inspection_output*.txt
+*.bak
