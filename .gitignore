@@ -7,3 +7,8 @@ client/dist/
 *.dump
 inspection_output*.txt
 *.bak
+
+__pycache__/
+*.pyc
+
+screenshots/CyberSentinelX/SS.docx
